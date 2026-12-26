@@ -224,6 +224,16 @@ This codebase represents a **working demonstrator reference engine** developed t
 
 ---
 
+## My Contribution
+
+I designed and implemented the **FastAPI backend** (`backend/`):
+
+* **API & Schemas (`backend/main.py`, `backend/schemas.py`, `backend/storage.py`):** Built the `/api/v1/register` and `/api/v1/health` endpoints, Pydantic response models, static GeoTIFF output serving, and optional Supabase storage/logging with local fallback.
+* **Matching & Registration Pipeline (`backend/pipeline.py`, `backend/matching.py`, `backend/registration.py`):** Implemented CLAHE radiometric preprocessing, dual-mode SIFT + Kornia LoFTR matching (fast preview and native tiling), USAC_MAGSAC outlier filtering, Thin Plate Spline (TPS) elastic warping with affine fallback, and GeoTIFF export.
+* **Validation, Telemetry & Deployment (`backend/metrics.py`, `backend/run_harness.py`, `backend/eval_ground_truth.py`, `backend/test_negative_cases.py`, `backend/Dockerfile`, `backend/docker-compose.yml`):** Added 80/20 held-out validation RMSE calculation, per-stage execution timing telemetry, automated evaluation/negative-case test scripts, and Docker-based EC2 deployment setup.
+
+---
+
 ## 📜 License & Acknowledgments
 
 * **SIH 2026 Problem Statement 26166** — ISRO Chandrayaan-2 Optical Data Products (OHRC, TMC-2, IIRS).
